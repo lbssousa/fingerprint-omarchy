@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2026-12-01)
 
 - **A fork of Omarchy's fingerprint panel**, taking its place: the manifest
   names the plugin a clone of `omarchy.fingerprint`, so the shell sends it
