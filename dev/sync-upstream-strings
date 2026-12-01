@@ -33,6 +33,15 @@ UPSTREAM_KEYS = (
     "fingerprint.failFull",
     "fingerprint.failDisconnected",
     "fingerprint.failEnroll",
+    # The first setup's own lines (Omarchy's setup runs it).
+    "fingerprint.retryNoMatch",
+    "fingerprint.verifyTouch",
+    "fingerprint.verifySwipe",
+    "fingerprint.secure",
+    "fingerprint.authorize",
+    "fingerprint.failNoMatch",
+    "fingerprint.failDenied",
+    "fingerprint.failStopped",
 )
 
 

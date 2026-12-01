@@ -3,9 +3,9 @@ import qs.Commons
 import qs.Commons as Commons
 import "FingerprintModel.js" as Model
 
-// The six fingers under the print, on the panel's dark scrim: left hand in
+// The ten fingers under the print, on the panel's dark scrim: left hand in
 // the first column, right hand in the second (mirrored in right-to-left
-// languages), thumb to middle finger from the top. A dot says which are
+// languages), thumb to little finger from the top. A dot says which are
 // enrolled. The keyboard cursor lives in Fingerprint.qml; this only draws it
 // and reports clicks and hovers.
 Item {
@@ -25,7 +25,8 @@ Item {
   property color accent: Commons.Color.accent
   property color urgent: "#ff6b6b"
 
-  readonly property int rowHeight: Math.max(Style.space(40), Style.font.heading + Style.space(16))
+  // Five rows a hand: tighter than a menu row, so the print keeps its room.
+  readonly property int rowHeight: Math.max(Style.space(34), Style.font.heading + Style.space(10))
   readonly property int headerHeight: Style.font.body + Style.space(14)
   readonly property int columnWidth: Style.space(220)
 
@@ -34,7 +35,7 @@ Item {
   signal hovered(int index)
 
   implicitWidth: columnWidth * 2 + Style.space(32)
-  implicitHeight: headerHeight + rowHeight * 3 + Style.space(4) * 2
+  implicitHeight: headerHeight + rowHeight * Model.ROWS + Style.space(2) * (Model.ROWS - 1)
 
   function t(key) { return grid.strings ? grid.strings.t(key) : key }
   function isEnrolled(index) { return grid.enrolled.indexOf(Model.FINGERS[index].id) >= 0 }
@@ -52,7 +53,7 @@ Item {
         required property int index
 
         width: grid.columnWidth
-        spacing: Style.space(4)
+        spacing: Style.space(2)
 
         Text {
           width: parent.width
@@ -69,12 +70,12 @@ Item {
         }
 
         Repeater {
-          model: 3
+          model: Model.ROWS
 
           Rectangle {
             id: row
             required property int index
-            readonly property int fingerIndex: hand.index * 3 + index
+            readonly property int fingerIndex: hand.index * Model.ROWS + index
             readonly property var finger: Model.FINGERS[fingerIndex]
             readonly property bool enrolled: grid.isEnrolled(fingerIndex)
             readonly property bool hasCursor: grid.cursor === fingerIndex
@@ -110,7 +111,7 @@ Item {
                 id: digit
                 anchors.verticalCenter: parent.verticalCenter
                 textFormat: Text.PlainText
-                text: Commons.I18n.formatNumber(row.fingerIndex + 1)
+                text: Commons.I18n.formatNumber(Model.shortcutDigit(row.fingerIndex))
                 color: grid.dim
                 opacity: 0.6
                 font.family: Style.font.family

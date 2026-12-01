@@ -7,22 +7,35 @@ import qs.Commons as Commons
 import qs.Ui
 import "FingerprintModel.js" as Model
 
-// Your fingerprints, full screen, as Omarchy's own fingerprint panel
-// (omarchy.fingerprint, Omarchy 4.6) shows a registration: the big print on a
-// dark scrim with one status line under it, arriving as a scratchy
-// transmission and lighting up along its ridges with every touch the reader
-// accepts. What this adds is what that panel doesn't do: choosing which of
-// six fingers to enroll, testing the prints (the print lights up and the
-// finger it recognized is named), and deleting them. Summoned with
-// `omarchy-shell shell summon lbssousa.fingerprint '{}'` (omarchy-fingerprint).
+// A fork of Omarchy's own fingerprint panel (omarchy.fingerprint, Omarchy
+// 4.6): the big print on a dark scrim with one status line under it, arriving
+// as a scratchy transmission and lighting up along its ridges with every
+// touch the reader accepts. What it adds is what that panel doesn't do:
+// choosing which of the ten fingers to register, testing the prints (the
+// print lights up and the finger it recognized is named), and deleting them
+// one by one.
 //
-// Everything works from the keyboard: arrows or 1-6 pick a finger, Enter
-// enrolls it, Delete removes it (Enter confirms), V or Enter on the print
-// tests, Tab walks the print and the fingers, Escape cancels or closes.
+// The manifest names it a clone of omarchy.fingerprint, so the shell sends it
+// every summon of that panel: Setup > Security > Fingerprint and the first-run
+// invitation (omarchy-setup-security-fingerprint) open this one. It answers
+// to `omarchy-shell shell summon lbssousa.fingerprint '{}'` too, and to
+// '{"demo": true}' / '{"demo": "fail"}' to look at the first setup without
+// root or a reader.
 //
-// fprintd is reached through fprint-helper (FingerprintClient.qml), which
-// runs only while the panel is open. Nothing here needs root, so it sets no
-// PAM up: Omarchy's setup does (omarchy-setup-security-fingerprint).
+// Two ways to register a finger:
+// - The first setup, while fingerprints don't sign anyone in yet (no fprintd,
+//   or sudo, polkit and the lock screen not set up for them): Omarchy's own,
+//   `pkexec omarchy-setup-security-fingerprint-enroll enroll <finger>`, which
+//   installs the packages, registers and verifies the finger chosen here and
+//   sets PAM up, after one administrator prompt. The panel steps aside while
+//   that prompt is up, as Omarchy's does.
+// - Every other time: fprint-helper (FingerprintClient.qml) talks to fprintd
+//   with the user's own rights, so each person manages their own prints with
+//   their own password. Testing and deleting always go this way.
+//
+// Everything works from the keyboard: arrows or 1-9 and 0 pick a finger,
+// Enter registers it, Delete removes it (Enter confirms), V or Enter on the
+// print tests, Tab walks the print and the fingers, Escape cancels or closes.
 Item {
   id: root
 
@@ -38,7 +51,8 @@ Item {
   property string unavailableReason: ""
   property var device: ({})
   property var enrolled: []
-  // The operation running in the helper: "", "enroll", "verify" or "delete".
+  // The operation running: "", "enroll", "verify" or "delete" in the helper,
+  // or "setup" for Omarchy's first setup.
   property string op: ""
   readonly property bool busy: op !== ""
 
@@ -65,7 +79,31 @@ Item {
   // A one-off message (a deleted print, an error), until the next move.
   property string statusText: ""
   property string statusTone: "info"
-  property bool pamConfigured: true
+
+  // Whether fingerprints sign anyone in yet (fprintd, and pam_fprintd in sudo
+  // and the lock screen's stack), and whether there is a reader to set up.
+  // Read on every open and after every first setup.
+  property bool setupChecked: false
+  property bool needsSetup: false
+  property bool hasReader: false
+  readonly property bool canSetup: root.setupChecked && root.needsSetup && root.hasReader
+  // What the panel can work with: the reader through the helper, or a reader
+  // the first setup will install fprintd for.
+  readonly property bool ready: root.available || root.canSetup
+
+  // The first setup while it runs: "auth" (the administrator prompt is up),
+  // then "setup", "enroll", "verify" and "secure", as its steps come.
+  property string setupStep: ""
+  property string setupScanType: ""
+  property bool setupCancelling: false
+  // '{"demo": true}' or '{"demo": "fail"}': the setup's events on a timer,
+  // touching neither root nor the reader.
+  property string demo: ""
+  readonly property string setupHelper: "omarchy-setup-security-fingerprint-enroll"
+  // What the setup's commands said, where Omarchy's panel keeps it.
+  readonly property string setupLog: Quickshell.env("HOME") + "/.local/state/omarchy/fingerprint.log"
+  // The first state after opening puts the cursor on the finger to offer.
+  property bool cursorPlaced: false
 
   // The scrim is near-black whatever the theme, so this palette is fixed, as
   // on Omarchy's own fingerprint panel.
@@ -73,7 +111,12 @@ Item {
   readonly property color onScrimUrgent: "#ff6b6b"
 
   function open(payloadJson) {
+    var payload = {}
+    try { payload = JSON.parse(payloadJson || "{}") || {} } catch (e) {}
+    root.demo = payload.demo === true ? "demo" : payload.demo === "fail" ? "demo-fail" : ""
+    cancelSetup()
     resetOperation()
+    root.cursorPlaced = false
     root.enrollPhase = ""
     root.statusText = ""
     root.pendingDelete = -1
@@ -81,12 +124,13 @@ Item {
     root.cursor = Model.VERIFY_INDEX
     view.settle()
     root.opened = true
-    pamCheck.running = true
+    checkSetup()
     Qt.callLater(function() { if (root.opened) view.forceActiveFocus() })
   }
 
   function close() {
     root.opened = false
+    cancelSetup()
     root.enrollPhase = ""
     view.settle()
     resetOperation()
@@ -140,7 +184,12 @@ Item {
   }
 
   function startEnroll(index) {
-    if (root.busy || !root.available || index < 0 || index >= Model.FINGERS.length) return
+    if (root.busy || !root.ready || index < 0 || index >= Model.FINGERS.length) return
+    if (root.needsSetup || root.demo !== "") {
+      startSetup(Model.FINGERS[index].id)
+      return
+    }
+    if (!root.available) return
     view.settle()
     root.pendingDelete = -1
     root.statusText = ""
@@ -162,6 +211,7 @@ Item {
 
   // Back to the fingers, from an enrollment running or ended.
   function leaveEnroll() {
+    if (root.op === "setup") cancelSetup()
     if (root.op === "enroll") client.send({ cmd: "cancel" })
     if (root.op === "enroll") root.op = ""
     root.enrollPhase = ""
@@ -212,6 +262,149 @@ Item {
     }
   }
 
+  // -- the first setup (Omarchy's) -------------------------------------------
+
+  function checkSetup() {
+    if (root.demo !== "") {
+      root.setupChecked = true
+      root.needsSetup = true
+      root.hasReader = true
+      placeCursor()
+      return
+    }
+    setupCheck.running = false
+    setupCheck.running = true
+  }
+
+  // On opening: the next free finger when none is registered yet (Omarchy's
+  // panel registers the next one straight away), else the print, to test.
+  function placeCursor() {
+    if (root.cursorPlaced || root.busy || root.enrollPhase !== "") return
+    // Wait for the helper's list of fingers (it answers even without fprintd),
+    // and, without a reader it can reach, for whether a first setup can run.
+    if (!root.loaded) return
+    if (!root.available && !root.canSetup) return
+    root.cursorPlaced = true
+    if (root.enrolled.length === 0) {
+      var index = Model.fingerIndex(Model.suggestFinger(root.enrolled))
+      if (index >= 0) moveCursor(index)
+    }
+  }
+
+  function startSetup(finger) {
+    if (setupRun.running) return
+    view.settle()
+    root.pendingDelete = -1
+    root.statusText = ""
+    resetOperation()
+    root.verifyFinger = ""
+    root.enrollFinger = finger
+    root.enrollStage = 0
+    root.enrollTotal = -1
+    root.enrollHint = ""
+    root.enrollFailure = ""
+    root.setupScanType = ""
+    root.setupCancelling = false
+    root.enrollPhase = "scanning"
+    root.op = "setup"
+    root.setupStep = root.demo !== "" ? "setup" : "auth"
+    var command = root.demo !== "" ? [root.setupHelper, root.demo, finger]
+                                   : ["pkexec", root.setupHelper, "enroll", finger]
+    // As Omarchy's panel runs it: the polkit agent labels the prompt for this
+    // exact command line with the reason, and the helper's stderr, and
+    // pkexec's own, is the log of the run.
+    setupRun.command = ["bash", "-c",
+      'mkdir -p "${0%/*}"; [[ -z $1 ]] || omarchy-shell -q omarchy.polkit expect "$1" "$2"; shift 2; exec "$@" 2>"$0"',
+      root.setupLog, root.demo !== "" ? "" : root.setupHelper + " enroll " + finger, tr.t("fingerprint.authorize")
+    ].concat(command)
+    setupRun.running = true
+  }
+
+  function cancelSetup() {
+    setupStopped.stop()
+    if (setupRun.running) {
+      root.setupCancelling = true
+      // The line reaches a helper pkexec has made root; the signal reaches
+      // pkexec itself while it still waits for authorization.
+      setupRun.write("cancel\n")
+      setupRun.running = false
+    }
+    root.setupStep = ""
+    if (root.op === "setup") root.op = ""
+  }
+
+  function onSetupLine(line) {
+    if (root.setupCancelling || root.op !== "setup") return
+    var event = Model.parseSetupEvent(line)
+    if (!event) return
+    switch (event.kind) {
+    case "step":
+      root.setupStep = Model.setupPhase(event.value)
+      root.enrollHint = ""
+      break
+    case "scan":
+      root.setupScanType = event.value
+      break
+    case "stages":
+      root.enrollTotal = event.value
+      break
+    case "stage":
+      root.enrollStage = event.value
+      root.enrollHint = ""
+      break
+    case "retry":
+      root.enrollHint = event.value
+      break
+    case "enrolled":
+    case "matched":
+      root.enrollHint = ""
+      break
+    case "done":
+      setupStopped.stop()
+      root.op = ""
+      root.setupStep = ""
+      root.enrollPhase = "done"
+      afterSetup()
+      break
+    case "fail":
+      setupFailed(event.value)
+      break
+    }
+  }
+
+  function setupFailed(code) {
+    setupStopped.stop()
+    // The first reason is the one that counts.
+    if (root.op !== "setup") return
+    root.op = ""
+    root.setupStep = ""
+    var kind = Model.setupFailureKind(code)
+    if (kind === "line") {
+      root.enrollFailure = code
+      root.enrollPhase = "failed"
+    } else if (kind === "terminal") {
+      // A reader its platform keeps off: the terminal setup explains what
+      // turning it on means, asks, and carries on from there.
+      Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation",
+        "omarchy-setup-security-fingerprint --terminal"])
+      Qt.callLater(root.dismiss)
+    } else {
+      // What the commands said, at the end, where the error is.
+      Quickshell.execDetached(["setsid", "uwsm-app", "--", "xdg-terminal-exec", "--app-id=org.omarchy.terminal",
+        "--title=Omarchy", "-e", "less", "+G", root.setupLog])
+      Qt.callLater(root.dismiss)
+    }
+    afterSetup()
+  }
+
+  // fprintd may be new, and PAM set up: look at both again.
+  function afterSetup() {
+    if (root.demo !== "") return
+    checkSetup()
+    if (client.running) client.send({ cmd: "refresh" })
+    else client.restart()
+  }
+
   // -- helper events --------------------------------------------------------
 
   function onHelperEvent(m) {
@@ -225,6 +418,7 @@ Item {
       var list = m.enrolled || []
       for (var i = 0; i < list.length; i++) fingers.push(String(list[i]))
       root.enrolled = fingers
+      placeCursor()
     } else if (m.type === "enroll") {
       if (root.op !== "enroll" || m.finger !== root.enrollFinger) return
       if (m.total > 0) root.enrollTotal = m.total
@@ -277,6 +471,8 @@ Item {
 
   // The print: how much of it is lit, and in what colour.
   readonly property var art: {
+    if (root.enrollPhase === "scanning" && (root.setupStep === "verify" || root.setupStep === "secure"))
+      return { progress: 1, urgent: false }
     if (root.enrollPhase === "scanning")
       return { progress: Model.progress(root.enrollStage, root.enrollTotal, false), urgent: false }
     if (root.enrollPhase === "done") return { progress: 1, urgent: false }
@@ -288,11 +484,15 @@ Item {
 
   // The one status line.
   readonly property var status: {
-    if (!root.loaded) return { text: tr.t("fingerprint.preparing"), urgent: false }
-    if (!root.available) return { text: root.unavailableText, urgent: false }
-    var scanType = root.device.scanType
+    if (!root.loaded && !root.canSetup) return { text: tr.t("fingerprint.preparing"), urgent: false }
+    if (!root.ready) return { text: root.unavailableText, urgent: false }
+    var scanType = root.setupScanType !== "" ? root.setupScanType : root.device.scanType
     switch (root.enrollPhase) {
-    case "scanning": return { text: tr.t(Model.scanKey(scanType, root.enrollStage, root.enrollHint)), urgent: false }
+    case "scanning":
+      var setupKey = Model.setupKey(root.setupStep, scanType, root.enrollHint)
+      if (root.setupStep !== "" && root.setupStep !== "enroll" && setupKey !== "")
+        return { text: tr.t(setupKey), urgent: false }
+      return { text: tr.t(Model.scanKey(scanType, root.enrollStage, root.enrollHint)), urgent: false }
     case "done": return { text: tr.t("fingerprint.done"), urgent: false }
     case "failed": return { text: tr.t(Model.failureKey(root.enrollFailure)), urgent: true }
     }
@@ -338,16 +538,64 @@ Item {
     }
   }
 
-  // sudo and polkit only ask for fingerprints once Omarchy's setup has run.
+  // Fingerprints sign people in once Omarchy's setup has run: fprintd, and
+  // pam_fprintd in sudo and in the lock screen's own stack. Prints "<reader>
+  // <configured>", each 0 or 1.
   Process {
-    id: pamCheck
-    command: ["grep", "-qs", "pam_fprintd.so", "/etc/pam.d/sudo"]
-    onExited: function(exitCode) { root.pamConfigured = exitCode === 0 }
+    id: setupCheck
+    command: ["bash", "-c",
+      'r=0; c=0; omarchy-hw-fingerprint >/dev/null 2>&1 && r=1; ' +
+      'command -v fprintd-enroll >/dev/null && grep -qs pam_fprintd.so /etc/pam.d/sudo && ' +
+      '[[ -f /etc/pam.d/omarchy-lock-fingerprint ]] && c=1; echo "$r $c"']
+    stdout: SplitParser {
+      onRead: function(line) {
+        var parts = String(line).trim().split(" ")
+        if (parts.length !== 2) return
+        root.hasReader = parts[0] === "1"
+        root.needsSetup = parts[1] !== "1"
+        root.setupChecked = true
+        root.placeCursor()
+      }
+    }
+  }
+
+  Process {
+    id: setupRun
+    stdinEnabled: true
+    stdout: SplitParser { onRead: function(line) { root.onSetupLine(line) } }
+    onExited: function(exitCode) {
+      if (root.setupCancelling) {
+        root.setupCancelling = false
+        return
+      }
+      if (root.op !== "setup") return
+      // pkexec: 126 is a dismissed prompt, 127 a refused one.
+      if (exitCode === 126 && root.setupStep === "auth") {
+        root.op = ""
+        root.setupStep = ""
+        root.enrollPhase = ""
+      } else if (exitCode === 127 && root.setupStep === "auth") {
+        root.setupFailed("denied")
+      } else {
+        setupStopped.restart()
+      }
+    }
+  }
+
+  // The exit can beat the helper's last line through the pipe. Give the
+  // reason it printed a moment to land before calling the stop unexplained,
+  // since that opens the log and closes the panel.
+  Timer {
+    id: setupStopped
+    interval: 400
+    onTriggered: root.setupFailed("stopped")
   }
 
   OverlayWindow {
     id: panel
-    shown: root.opened
+    // The administrator prompt comes first, on its own: the two never share
+    // the screen.
+    shown: root.opened && root.setupStep !== "auth"
     WlrLayershell.namespace: "omarchy-fingerprint"
 
     // Open on the transmission settling, once the surface is on screen.
@@ -457,8 +705,11 @@ Item {
         if (event.key === Qt.Key_Escape) {
           if (root.op === "verify") root.cancelVerify()
           else root.dismiss()
-        } else if (!root.available) {
-          if (enter || event.key === Qt.Key_R || event.key === Qt.Key_F5) root.refresh()
+        } else if (!root.ready) {
+          if (enter || event.key === Qt.Key_R || event.key === Qt.Key_F5) {
+            root.refresh()
+            root.checkSetup()
+          }
         } else if (root.busy) {
           // A test or a deletion runs: only Escape (above) stops it.
         } else if (key === Qt.Key_Left) {
@@ -488,6 +739,13 @@ Item {
         }
       }
 
+      // The print at Omarchy's size where the screen has room for it and the
+      // ten fingers, smaller where it doesn't: the status line, the fingers
+      // and the hints at the bottom keep theirs.
+      readonly property real printSize: Math.max(Style.space(120), Math.min(Style.space(264),
+        height - fingerGrid.implicitHeight - Style.font.heading * 2 - Style.space(28) * 2 - Style.space(40) * 2
+          - Style.space(220)))
+
       Column {
         anchors.centerIn: parent
         spacing: Style.space(28)
@@ -495,7 +753,7 @@ Item {
         // The print. Under the cursor it is the test: Enter, V or a click.
         Item {
           anchors.horizontalCenter: parent.horizontalCenter
-          width: Style.space(264) + Style.space(40)
+          width: view.printSize + Style.space(40)
           height: width
 
           Rectangle {
@@ -504,12 +762,12 @@ Item {
             color: printMouse.containsMouse && root.enrollPhase === "" ? Qt.rgba(1, 1, 1, 0.04) : "transparent"
             border.width: 1
             border.color: Qt.rgba(1, 1, 1, 0.5)
-            visible: root.available && root.enrollPhase === "" && root.cursor === Model.VERIFY_INDEX && view.noise === 0
+            visible: root.ready && root.enrollPhase === "" && root.cursor === Model.VERIFY_INDEX && view.noise === 0
           }
 
           FingerprintArt {
             anchors.centerIn: parent
-            width: Style.space(264)
+            width: view.printSize
             height: width
             progress: root.art.progress
             tone: root.art.urgent ? root.onScrimUrgent : Commons.Color.accent
@@ -545,7 +803,7 @@ Item {
         // While the reader can't be reached: look for it again.
         Text {
           anchors.horizontalCenter: parent.horizontalCenter
-          visible: root.loaded && !root.available
+          visible: root.loaded && !root.ready
           textFormat: Text.PlainText
           text: tr.t("fingerprint.refresh")
           color: refreshMouse.containsMouse ? "white" : root.onScrimDim
@@ -559,14 +817,18 @@ Item {
             anchors.margins: -Style.space(6)
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: root.refresh()
+            onClicked: {
+              root.refresh()
+              root.checkSetup()
+            }
           }
         }
 
         FingerGrid {
+          id: fingerGrid
           anchors.horizontalCenter: parent.horizontalCenter
           width: implicitWidth
-          visible: root.available
+          visible: root.ready
           opacity: root.enrollPhase !== "" ? 0.35 : 1
           strings: tr
           enrolled: root.enrolled
@@ -593,7 +855,7 @@ Item {
 
         Text {
           width: parent.width
-          visible: root.available && !root.pamConfigured && root.enrolled.length > 0
+          visible: root.available && root.canSetup && root.enrolled.length > 0
           textFormat: Text.PlainText
           text: tr.t("fingerprint.pamHint")
           wrapMode: Text.Wrap
@@ -605,7 +867,7 @@ Item {
 
         Text {
           width: parent.width
-          visible: root.available
+          visible: root.ready
           textFormat: Text.PlainText
           text: tr.t("fingerprint.keys")
           wrapMode: Text.Wrap

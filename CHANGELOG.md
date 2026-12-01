@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+- **A fork of Omarchy's fingerprint panel**, taking its place: the manifest
+  names the plugin a clone of `omarchy.fingerprint`, so the shell sends it
+  every summon of that panel. *Setup › Security › Fingerprint* and the
+  first-run invitation (`omarchy-setup-security-fingerprint`) open it with no
+  menu override; the README says to drop the one earlier versions asked for.
+- **The first setup is Omarchy's**: while fingerprints don't sign anyone in
+  yet (no fprintd, or no `pam_fprintd` for sudo or the lock screen),
+  registering a finger runs `pkexec omarchy-setup-security-fingerprint-enroll
+  enroll <finger>` as Omarchy's panel does, with the finger chosen here:
+  packages, registration, a verifying touch, then PAM for sudo, polkit and the
+  lock screen, after one administrator prompt the panel steps aside for. Its
+  failures read and open the log as on Omarchy's panel. Every later
+  registration, every test and every deletion still goes through the panel's
+  own helper, with the user's own rights.
+- **All ten fingers**: ring and little fingers join the chooser (two columns
+  of five), picked with 1–9 and 0; the helper accepts them too. With none
+  registered the cursor starts on the finger Omarchy would register first.
+- The print shrinks on short screens to leave room for the ten fingers.
+- `'{"demo": true}'` and `'{"demo": "fail"}'` show the first setup without
+  root or a reader, as on Omarchy's panel.
+- The first setup's lines (verify, securing, no match, refused, stopped,
+  the prompt's reason) are Omarchy's, with its translations; the new finger
+  names are in every catalog.
+- Needs Omarchy 4.6.
+
 - **Looks like Omarchy's own fingerprint panel** (`omarchy.fingerprint`,
   Omarchy 4.6): full screen, the big print on a dark scrim with one status
   line, arriving as a scratchy transmission and lighting up along its ridges
