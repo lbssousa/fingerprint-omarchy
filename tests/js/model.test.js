@@ -2,45 +2,56 @@ const test = require("node:test")
 const assert = require("node:assert/strict")
 const Model = require("../../FingerprintModel.js")
 
-test("six fingers, left hand first, thumb to middle", () => {
+test("ten fingers, left hand first, thumb to little finger", () => {
   assert.deepEqual(Model.FINGERS.map(f => f.id), [
-    "left-thumb", "left-index-finger", "left-middle-finger",
-    "right-thumb", "right-index-finger", "right-middle-finger",
+    "left-thumb", "left-index-finger", "left-middle-finger", "left-ring-finger", "left-little-finger",
+    "right-thumb", "right-index-finger", "right-middle-finger", "right-ring-finger", "right-little-finger",
   ])
-  assert.equal(Model.fingerIndex("right-index-finger"), 4)
-  assert.equal(Model.fingerIndex("left-little-finger"), -1)
+  assert.equal(Model.fingerIndex("right-index-finger"), 6)
+  assert.equal(Model.fingerIndex("left-little-finger"), 4)
+  assert.equal(Model.fingerIndex("left-pinky"), -1)
 })
 
-test("arrows move within the 2x3 chooser and up to the print", () => {
-  assert.equal(Model.move(0, "right", 0), 3)
-  assert.equal(Model.move(3, "right", 1), 3)
-  assert.equal(Model.move(4, "left", 1), 1)
+test("arrows move within the 2x5 chooser and up to the print", () => {
+  assert.equal(Model.move(0, "right", 0), 5)
+  assert.equal(Model.move(5, "right", 1), 5)
+  assert.equal(Model.move(6, "left", 1), 1)
   assert.equal(Model.move(1, "up", 0), 0)
   assert.equal(Model.move(1, "down", 0), 2)
-  assert.equal(Model.move(2, "down", 0), 2)
+  assert.equal(Model.move(4, "down", 0), 4)
+  assert.equal(Model.move(9, "down", 1), 9)
   assert.equal(Model.move(0, "up", 0), Model.VERIFY_INDEX)
-  assert.equal(Model.move(3, "up", 1), Model.VERIFY_INDEX)
+  assert.equal(Model.move(5, "up", 1), Model.VERIFY_INDEX)
 })
 
 test("down from the print returns to the top of the last column", () => {
   assert.equal(Model.move(Model.VERIFY_INDEX, "down", 0), 0)
-  assert.equal(Model.move(Model.VERIFY_INDEX, "down", 1), 3)
+  assert.equal(Model.move(Model.VERIFY_INDEX, "down", 1), 5)
   assert.equal(Model.move(Model.VERIFY_INDEX, "left", 1), Model.VERIFY_INDEX)
   assert.equal(Model.move(Model.VERIFY_INDEX, "up", 1), Model.VERIFY_INDEX)
 })
 
 test("Tab walks the print, then the fingers, and wraps", () => {
   assert.equal(Model.step(Model.VERIFY_INDEX, 1), 0)
-  assert.equal(Model.step(2, 1), 3)
-  assert.equal(Model.step(5, 1), Model.VERIFY_INDEX)
+  assert.equal(Model.step(4, 1), 5)
+  assert.equal(Model.step(9, 1), Model.VERIFY_INDEX)
   assert.equal(Model.step(0, -1), Model.VERIFY_INDEX)
-  assert.equal(Model.step(Model.VERIFY_INDEX, -1), 5)
+  assert.equal(Model.step(Model.VERIFY_INDEX, -1), 9)
 })
 
-test("digits 1-6 pick a finger", () => {
+test("digits 1-9 and 0 pick a finger, as the top row runs", () => {
   assert.equal(Model.shortcutIndex("1"), 0)
-  assert.equal(Model.shortcutIndex("6"), 5)
-  for (const text of ["0", "7", "", "12", "a", undefined]) assert.equal(Model.shortcutIndex(text), -1)
+  assert.equal(Model.shortcutIndex("9"), 8)
+  assert.equal(Model.shortcutIndex("0"), 9)
+  for (const text of ["", "12", "a", undefined]) assert.equal(Model.shortcutIndex(text), -1)
+  for (let i = 0; i < Model.FINGERS.length; i++) assert.equal(Model.shortcutIndex(String(Model.shortcutDigit(i))), i)
+})
+
+test("the finger offered is the next free one in Omarchy's order", () => {
+  assert.equal(Model.suggestFinger([]), "right-index-finger")
+  assert.equal(Model.suggestFinger(["right-index-finger"]), "left-index-finger")
+  assert.equal(Model.suggestFinger(undefined), "right-index-finger")
+  assert.equal(Model.suggestFinger(Model.FINGERS.map(f => f.id)), "")
 })
 
 test("scan feedback becomes the hints Omarchy's panel words", () => {
@@ -51,6 +62,7 @@ test("scan feedback becomes the hints Omarchy's panel words", () => {
   assert.equal(Model.scanHint("enroll-too-fast"), "fast")
   for (const result of ["enroll-stage-passed", "enroll-completed", "verify-match", "", undefined]) assert.equal(Model.scanHint(result), "")
   assert.equal(Model.hintKey("center"), "fingerprint.retryCenter")
+  assert.equal(Model.hintKey("nomatch"), "fingerprint.retryNoMatch")
   assert.equal(Model.hintKey(""), "")
 })
 
@@ -72,6 +84,9 @@ test("enrollment failures read as Omarchy's panel words them", () => {
   assert.equal(Model.failureKey("enroll"), "fingerprint.failEnroll")
   assert.equal(Model.failureKey("permission-denied"), "fingerprint.error.permissionDenied")
   assert.equal(Model.failureKey("whatever"), "fingerprint.error.generic")
+  assert.equal(Model.failureKey("no-match"), "fingerprint.failNoMatch")
+  assert.equal(Model.failureKey("denied"), "fingerprint.failDenied")
+  assert.equal(Model.failureKey("stopped"), "fingerprint.failStopped")
 })
 
 test("a finished test is a match, no match, or a failure", () => {
@@ -98,4 +113,44 @@ test("progress lights the print as Omarchy's panel does", () => {
   assert.ok(Math.abs(Model.progress(1, -1, false) - 0.15) < 1e-9)
   assert.ok(Model.progress(20, -1, false) < 1)
   assert.equal(Model.progress(3, -1, true), 1)
+})
+
+// The first setup's lines come from a root helper: nothing reaches the panel
+// that it doesn't know how to draw (the cases of Omarchy's
+// test/shell.d/fingerprint-panel-test.sh).
+test("setup events are read as Omarchy's panel reads them", () => {
+  assert.deepEqual(Model.parseSetupEvent("stage 4"), { kind: "stage", value: 4 })
+  assert.equal(Model.parseSetupEvent("stage 4000"), null)
+  assert.equal(Model.parseSetupEvent("stage -1"), null)
+  assert.equal(Model.parseSetupEvent("stages 12abc"), null)
+  assert.equal(Model.parseSetupEvent("step <img src=x>"), null)
+  assert.deepEqual(Model.parseSetupEvent("step secure"), { kind: "step", value: "secure" })
+  assert.equal(Model.parseSetupEvent("Using device /net/reactivated/Fprint/Device/0"), null)
+  assert.equal(Model.parseSetupEvent("stage 4 5"), null)
+  assert.equal(Model.parseSetupEvent("done already"), null)
+  assert.deepEqual(Model.parseSetupEvent("done"), { kind: "done", value: "" })
+  assert.equal(Model.parseSetupEvent("fail"), null)
+  assert.equal(Model.parseSetupEvent("fail <b>"), null)
+  assert.deepEqual(Model.parseSetupEvent("fail no-match"), { kind: "fail", value: "no-match" })
+  assert.equal(Model.parseSetupEvent("retry sideways").value, "again")
+  assert.equal(Model.parseSetupEvent("retry nomatch").value, "nomatch")
+  assert.equal(Model.parseSetupEvent("scan sideways").value, "")
+  assert.equal(Model.parseSetupEvent("scan swipe").value, "swipe")
+})
+
+test("setup steps, failures and status lines", () => {
+  assert.equal(Model.setupPhase("packages"), "setup")
+  assert.equal(Model.setupPhase("sensor"), "setup")
+  assert.equal(Model.setupPhase("verify"), "verify")
+  assert.equal(Model.setupFailureKind("no-match"), "line")
+  assert.equal(Model.setupFailureKind("denied"), "line")
+  assert.equal(Model.setupFailureKind("packages"), "log")
+  assert.equal(Model.setupFailureKind("stopped"), "log")
+  assert.equal(Model.setupFailureKind("platform"), "terminal")
+  assert.equal(Model.setupKey("setup", "press", ""), "fingerprint.preparing")
+  assert.equal(Model.setupKey("verify", "press", ""), "fingerprint.verifyTouch")
+  assert.equal(Model.setupKey("verify", "swipe", ""), "fingerprint.verifySwipe")
+  assert.equal(Model.setupKey("verify", "press", "nomatch"), "fingerprint.retryNoMatch")
+  assert.equal(Model.setupKey("secure", "", ""), "fingerprint.secure")
+  assert.equal(Model.setupKey("enroll", "press", ""), "")
 })

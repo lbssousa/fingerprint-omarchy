@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "lbssousa.fingerprint",
   "name": "Fingerprints",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "author": "Laércio de Sousa",
   "license": "MIT",
-  "description": "Enroll, test and delete your fingerprints (fprintd) from a full-screen panel that looks like Omarchy's own fingerprint setup.",
+  "description": "A fork of Omarchy's fingerprint panel that registers the finger you choose, tests your fingerprints and deletes them one by one.",
   "homepage": "https://github.com/lbssousa/fingerprint-omarchy",
   "repository": "https://github.com/lbssousa/fingerprint-omarchy",
   "keywords": [
@@ -20,5 +20,8 @@
   "keepLoaded": true,
   "entryPoints": {
     "overlay": "Fingerprint.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.fingerprint"
   }
 }

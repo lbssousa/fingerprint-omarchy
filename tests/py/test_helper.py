@@ -128,9 +128,18 @@ class SessionTest(unittest.TestCase):
 
     def test_unknown_finger_is_ignored(self):
         self.refreshed()
-        self.send(cmd="enroll", finger="left-little-finger")
+        self.send(cmd="enroll", finger="left-pinky")
         self.send(cmd="delete", finger="../etc")
         self.assertEqual(self.bus.calls, [])
+
+    def test_all_ten_fingers_are_offered(self):
+        self.assertEqual(len(helper.FINGERS), 10)
+        self.refreshed()
+        self.send(cmd="enroll", finger="left-little-finger")
+        self.assertIn("Claim", self.bus.methods())
+
+    def test_finger_list_has_no_duplicates(self):
+        self.assertEqual(len(set(helper.FINGERS)), len(helper.FINGERS))
 
     def test_claim_error_maps_to_a_code(self):
         self.refreshed()

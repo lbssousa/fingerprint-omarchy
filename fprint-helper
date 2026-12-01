@@ -64,14 +64,19 @@ SERVICE_LOST_ERRORS = {
     "net.reactivated.Fprint.Error.ClaimDevice",
 }
 
-# The fingers the plugin offers, left hand first (thumb, index, middle).
+# The fingers the plugin offers: all ten fprintd knows, left hand first,
+# thumb to little finger.
 FINGERS = (
     "left-thumb",
     "left-index-finger",
     "left-middle-finger",
+    "left-ring-finger",
+    "left-little-finger",
     "right-thumb",
     "right-index-finger",
     "right-middle-finger",
+    "right-ring-finger",
+    "right-little-finger",
 )
 
 ERROR_CODES = {
