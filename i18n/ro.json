@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Cititorul de amprente nu mai este disponibil",
   "fingerprint.error.generic": "Eroare a cititorului de amprente",
   "fingerprint.pamHint": "sudo și polkit nu cer încă amprenta pe acest calculator. Un administrator poate activa asta cu omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Configurarea inițială rulează într-un terminal și înregistrează degetul arătător drept. Deschideți din nou acest panou pentru celelalte degete.",
   "fingerprint.keys": "Săgeți sau 1–0 aleg · Enter înregistrează · Del șterge · V testează · Esc închide"
 }

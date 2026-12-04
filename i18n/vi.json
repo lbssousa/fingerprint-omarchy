@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Đầu đọc vân tay không còn khả dụng",
   "fingerprint.error.generic": "Lỗi đầu đọc vân tay",
   "fingerprint.pamHint": "sudo và polkit chưa yêu cầu vân tay trên máy này. Quản trị viên có thể bật bằng omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Thiết lập lần đầu chạy trong terminal và đăng ký ngón trỏ phải. Mở lại bảng này để đăng ký các ngón khác.",
   "fingerprint.keys": "Mũi tên hoặc 1–0 để chọn · Enter để đăng ký · Del để xóa · V để kiểm tra · Esc để đóng"
 }

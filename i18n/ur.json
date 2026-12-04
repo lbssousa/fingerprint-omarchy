@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "فنگر پرنٹ ریڈر اب دستیاب نہیں",
   "fingerprint.error.generic": "فنگر پرنٹ ریڈر کی خرابی",
   "fingerprint.pamHint": "اس مشین پر sudo اور polkit ابھی فنگر پرنٹ نہیں مانگتے۔ ایڈمنسٹریٹر اسے omarchy-setup-security-fingerprint سے آن کر سکتا ہے۔",
+  "fingerprint.terminalHint": "پہلا سیٹ اپ ٹرمینل میں چلتا ہے اور دائیں ہاتھ کی شہادت کی انگلی رجسٹر کرتا ہے۔ دوسری انگلیوں کے لیے یہ پینل دوبارہ کھولیں۔",
   "fingerprint.keys": "تیر یا 1–0 منتخب کریں · Enter رجسٹر کرے · Del حذف کرے · V آزمائے · Esc بند کرے"
 }

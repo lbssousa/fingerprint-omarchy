@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Hindi na available ang fingerprint reader",
   "fingerprint.error.generic": "Error sa fingerprint reader",
   "fingerprint.pamHint": "Hindi pa humihingi ng fingerprint ang sudo at polkit sa makinang ito. Puwede itong i-on ng administrator gamit ang omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Tumatakbo sa terminal ang unang setup at inirerehistro ang kanang hintuturo. Buksan muli ang panel na ito para sa ibang daliri.",
   "fingerprint.keys": "Arrow o 1–0 pumili · Enter magrehistro · Del magbura · V sumubok · Esc isara"
 }

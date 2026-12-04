@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lbssousa.fingerprint",
   "name": "Fingerprints",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Laércio de Sousa",
   "license": "MIT",
   "description": "A fork of Omarchy's fingerprint panel that registers the finger you choose, tests your fingerprints and deletes them one by one.",

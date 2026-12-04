@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Der Fingerabdruckleser ist nicht mehr verfügbar",
   "fingerprint.error.generic": "Fehler des Fingerabdrucklesers",
   "fingerprint.pamHint": "sudo und polkit fragen auf diesem Rechner noch nicht nach dem Fingerabdruck. Ein Administrator kann das mit omarchy-setup-security-fingerprint einschalten.",
+  "fingerprint.terminalHint": "Die Ersteinrichtung läuft in einem Terminal und registriert den rechten Zeigefinger. Öffne dieses Panel erneut für die anderen Finger.",
   "fingerprint.keys": "Pfeile oder 1–0 wählen · Enter registriert · Entf löscht · V testet · Esc schließt"
 }

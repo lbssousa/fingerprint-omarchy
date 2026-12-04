@@ -2,6 +2,12 @@ const test = require("node:test")
 const assert = require("node:assert/strict")
 const Model = require("../../FingerprintModel.js")
 
+test("the check on opening: reader, configured, and the 4.6 setup helper", () => {
+  assert.deepEqual(Model.parseSetupCheck("1 0 0"), { reader: true, configured: false, helper: false })
+  assert.deepEqual(Model.parseSetupCheck("0 1 1\n"), { reader: false, configured: true, helper: true })
+  assert.equal(Model.parseSetupCheck("1 0"), null)
+})
+
 test("ten fingers, left hand first, thumb to little finger", () => {
   assert.deepEqual(Model.FINGERS.map(f => f.id), [
     "left-thumb", "left-index-finger", "left-middle-finger", "left-ring-finger", "left-little-finger",

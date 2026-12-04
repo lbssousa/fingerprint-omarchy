@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Sormenjälkilukija ei ole enää käytettävissä",
   "fingerprint.error.generic": "Sormenjälkilukijan virhe",
   "fingerprint.pamHint": "sudo ja polkit eivät vielä kysy sormenjälkeä tällä koneella. Ylläpitäjä voi ottaa sen käyttöön komennolla omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Ensimmäinen käyttöönotto tehdään päätteessä, ja se rekisteröi oikean etusormen. Avaa tämä paneeli uudelleen muita sormia varten.",
   "fingerprint.keys": "Nuolet tai 1–0 valitsevat · Enter rekisteröi · Del poistaa · V testaa · Esc sulkee"
 }

@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Fingeravtrycksläsaren är inte längre tillgänglig",
   "fingerprint.error.generic": "Fel i fingeravtrycksläsaren",
   "fingerprint.pamHint": "sudo och polkit frågar ännu inte efter fingeravtryck på den här datorn. En administratör kan slå på det med omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Den första konfigurationen körs i en terminal och registrerar höger pekfinger. Öppna panelen igen för de andra fingrarna.",
   "fingerprint.keys": "Pilar eller 1–0 väljer · Enter registrerar · Del tar bort · V testar · Esc stänger"
 }

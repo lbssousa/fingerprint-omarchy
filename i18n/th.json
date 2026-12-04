@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "เครื่องอ่านลายนิ้วมือไม่พร้อมใช้งานแล้ว",
   "fingerprint.error.generic": "เครื่องอ่านลายนิ้วมือผิดพลาด",
   "fingerprint.pamHint": "sudo และ polkit ยังไม่ขอลายนิ้วมือบนเครื่องนี้ ผู้ดูแลระบบเปิดใช้ได้ด้วย omarchy-setup-security-fingerprint",
+  "fingerprint.terminalHint": "การตั้งค่าครั้งแรกจะทำงานในเทอร์มินัลและลงทะเบียนนิ้วชี้ขวา เปิดแผงนี้อีกครั้งสำหรับนิ้วอื่น",
   "fingerprint.keys": "ลูกศรหรือ 1–0 เลือก · Enter ลงทะเบียน · Del ลบ · V ทดสอบ · Esc ปิด"
 }

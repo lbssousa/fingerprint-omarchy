@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "قارئ البصمات لم يعد متاحًا",
   "fingerprint.error.generic": "خطأ في قارئ البصمات",
   "fingerprint.pamHint": "لا يطلب sudo و polkit البصمة على هذا الجهاز بعد. يمكن للمسؤول تفعيل ذلك باستخدام omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "يجري الإعداد الأول في طرفية ويسجّل سبابة اليد اليمنى. افتح هذه اللوحة مجددًا لبقية الأصابع.",
   "fingerprint.keys": "الأسهم أو 1–0 للاختيار · Enter للتسجيل · Del للحذف · V للاختبار · Esc للإغلاق"
 }

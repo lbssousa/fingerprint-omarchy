@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Pirštų atspaudų skaitytuvas nebepasiekiamas",
   "fingerprint.error.generic": "Pirštų atspaudų skaitytuvo klaida",
   "fingerprint.pamHint": "sudo ir polkit šiame kompiuteryje dar neprašo piršto atspaudo. Administratorius gali tai įjungti komanda omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Pirminė sąranka vykdoma terminale ir užregistruoja dešinį smilių. Kitiems pirštams dar kartą atverkite šį skydelį.",
   "fingerprint.keys": "Rodyklės arba 1–0 renkasi · Enter registruoja · Del trina · V bando · Esc uždaro"
 }

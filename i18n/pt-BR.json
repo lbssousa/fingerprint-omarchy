@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "O leitor de digitais não está mais disponível",
   "fingerprint.error.generic": "Erro no leitor de digitais",
   "fingerprint.pamHint": "O sudo e o polkit ainda não pedem digital nesta máquina. Um administrador pode ativar isso com omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "A configuração inicial roda em um terminal e registra o indicador direito. Abra este painel novamente para os outros dedos.",
   "fingerprint.keys": "Setas ou 1–0 escolhem · Enter registra · Del exclui · V testa · Esc fecha"
 }

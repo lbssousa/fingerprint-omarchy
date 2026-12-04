@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Sõrmejäljelugeja pole enam saadaval",
   "fingerprint.error.generic": "Sõrmejäljelugeja viga",
   "fingerprint.pamHint": "sudo ja polkit ei küsi selles masinas veel sõrmejälge. Administraator saab selle sisse lülitada käsuga omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Esmane seadistamine käib terminalis ja registreerib parema nimetissõrme. Teiste sõrmede jaoks ava see paneel uuesti.",
   "fingerprint.keys": "Nooled või 1–0 valivad · Enter registreerib · Del kustutab · V proovib · Esc sulgeb"
 }

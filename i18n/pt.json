@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "O leitor de impressões digitais já não está disponível",
   "fingerprint.error.generic": "Erro no leitor de impressões digitais",
   "fingerprint.pamHint": "O sudo e o polkit ainda não pedem impressão digital nesta máquina. Um administrador pode ativar isso com omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "A configuração inicial é executada num terminal e regista o indicador direito. Volte a abrir este painel para os outros dedos.",
   "fingerprint.keys": "Setas ou 1–0 escolhem · Enter regista · Del elimina · V testa · Esc fecha"
 }

@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "El lector d'empremtes ja no està disponible",
   "fingerprint.error.generic": "Error del lector d'empremtes",
   "fingerprint.pamHint": "sudo i polkit encara no demanen l'empremta en aquest equip. Un administrador ho pot activar amb omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "La configuració inicial s'executa en un terminal i registra l'índex dret. Torneu a obrir aquest tauler per als altres dits.",
   "fingerprint.keys": "Fletxes o 1–0 trien · Enter registra · Supr suprimeix · V prova · Esc tanca"
 }

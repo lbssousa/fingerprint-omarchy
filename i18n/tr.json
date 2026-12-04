@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Parmak izi okuyucu artık kullanılamıyor",
   "fingerprint.error.generic": "Parmak izi okuyucu hatası",
   "fingerprint.pamHint": "sudo ve polkit bu makinede henüz parmak izi istemiyor. Bir yönetici bunu omarchy-setup-security-fingerprint ile açabilir.",
+  "fingerprint.terminalHint": "İlk kurulum bir terminalde çalışır ve sağ işaret parmağını kaydeder. Diğer parmaklar için bu paneli yeniden açın.",
   "fingerprint.keys": "Oklar veya 1–0 seçer · Enter kaydeder · Del siler · V dener · Esc kapatır"
 }

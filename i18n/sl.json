@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Bralnik prstnih odtisov ni več na voljo",
   "fingerprint.error.generic": "Napaka bralnika prstnih odtisov",
   "fingerprint.pamHint": "sudo in polkit na tem računalniku še ne zahtevata prstnega odtisa. Skrbnik lahko to vklopi z ukazom omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Prva nastavitev poteka v terminalu in registrira desni kazalec. Za druge prste znova odprite to ploščo.",
   "fingerprint.keys": "Puščice ali 1–0 izberejo · Enter registrira · Del izbriše · V preizkusi · Esc zapre"
 }

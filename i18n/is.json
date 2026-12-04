@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Fingrafaralesarinn er ekki lengur tiltækur",
   "fingerprint.error.generic": "Villa í fingrafaralesara",
   "fingerprint.pamHint": "sudo og polkit biðja ekki enn um fingrafar á þessari vél. Kerfisstjóri getur virkjað það með omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Fyrsta uppsetningin keyrir í skjáhermi og skráir hægri vísifingur. Opnaðu þetta spjald aftur fyrir hina fingurna.",
   "fingerprint.keys": "Örvar eða 1–0 velja · Enter skráir · Del eyðir · V prófar · Esc lokar"
 }

@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "ඇඟිලි සලකුණු කියවනය තවදුරටත් ලබා ගත නොහැක",
   "fingerprint.error.generic": "ඇඟිලි සලකුණු කියවන දෝෂයකි",
   "fingerprint.pamHint": "මෙම යන්ත්‍රයේ sudo සහ polkit තවම ඇඟිලි සලකුණ ඉල්ලන්නේ නැත. පරිපාලකයෙකුට omarchy-setup-security-fingerprint මගින් එය සක්‍රිය කළ හැක.",
+  "fingerprint.terminalHint": "පළමු සැකසුම ටර්මිනලයක ධාවනය වී දකුණු දබරැඟිල්ල ලියාපදිංචි කරයි. අනෙක් ඇඟිලි සඳහා මෙම පැනලය නැවත විවෘත කරන්න.",
   "fingerprint.keys": "ඊතල හෝ 1–0 තෝරයි · Enter ලියාපදිංචි කරයි · Del මකයි · V පරීක්ෂා කරයි · Esc වසයි"
 }

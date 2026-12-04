@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "El lector de huellas ya no está disponible",
   "fingerprint.error.generic": "Error del lector de huellas",
   "fingerprint.pamHint": "sudo y polkit todavía no piden huella en este equipo. Un administrador puede activarlo con omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "La configuración inicial se ejecuta en una terminal y registra el índice derecho. Vuelve a abrir este panel para los demás dedos.",
   "fingerprint.keys": "Flechas o 1–0 eligen · Enter registra · Supr elimina · V prueba · Esc cierra"
 }
