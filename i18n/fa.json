@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "حسگر اثر انگشت دیگر در دسترس نیست",
   "fingerprint.error.generic": "خطای حسگر اثر انگشت",
   "fingerprint.pamHint": "sudo و polkit هنوز در این دستگاه اثر انگشت نمی‌خواهند. مدیر سیستم می‌تواند با omarchy-setup-security-fingerprint آن را فعال کند.",
+  "fingerprint.terminalHint": "راه‌اندازی اولیه در پایانه اجرا می‌شود و انگشت اشارهٔ راست را ثبت می‌کند. برای انگشت‌های دیگر این پنل را دوباره باز کنید.",
   "fingerprint.keys": "پیکان‌ها یا 1–0 برای انتخاب · Enter برای ثبت · Del برای حذف · V برای آزمایش · Esc برای بستن"
 }

@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Čtečka otisků prstů již není dostupná",
   "fingerprint.error.generic": "Chyba čtečky otisků prstů",
   "fingerprint.pamHint": "sudo a polkit se na tomto počítači zatím na otisk neptají. Správce to může zapnout příkazem omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "První nastavení proběhne v terminálu a zaregistruje pravý ukazováček. Pro další prsty otevřete tento panel znovu.",
   "fingerprint.keys": "Šipky nebo 1–0 vybírají · Enter registruje · Del maže · V testuje · Esc zavírá"
 }

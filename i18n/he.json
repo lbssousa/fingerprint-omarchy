@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "קורא טביעות האצבע כבר אינו זמין",
   "fingerprint.error.generic": "שגיאה בקורא טביעות האצבע",
   "fingerprint.pamHint": "sudo ו־polkit עדיין לא מבקשים טביעת אצבע במחשב הזה. מנהל מערכת יכול להפעיל זאת עם omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "ההגדרה הראשונה פועלת במסוף ורושמת את האצבע המורה הימנית. פתחו את הלוח הזה שוב עבור שאר האצבעות.",
   "fingerprint.keys": "חצים או 1–0 לבחירה · Enter לרישום · Del למחיקה · V לבדיקה · Esc לסגירה"
 }

@@ -188,6 +188,15 @@ var SETUP_STEPS = ["packages", "sensor", "enroll", "verify", "secure"]
 var SETUP_HINTS = ["short", "center", "lift", "fast", "again", "nomatch"]
 var MAX_STAGES = 100
 
+// What the panel found on opening, from the line "<reader> <configured>
+// <helper>" (each 0 or 1): a reader to set up, fingerprints already signing
+// people in, and the 4.6 setup helper. null for any other line.
+function parseSetupCheck(line) {
+  var parts = String(line || "").trim().split(" ")
+  if (parts.length !== 3) return null
+  return { reader: parts[0] === "1", configured: parts[1] === "1", helper: parts[2] === "1" }
+}
+
 // One line of the setup's output as { kind, value }, or null for a line the
 // panel has no use for.
 function parseSetupEvent(line) {
@@ -270,6 +279,7 @@ if (typeof module !== "undefined") {
     shortcutIndex: shortcutIndex,
     shortcutDigit: shortcutDigit,
     suggestFinger: suggestFinger,
+    parseSetupCheck: parseSetupCheck,
     parseSetupEvent: parseSetupEvent,
     setupPhase: setupPhase,
     setupFailureKind: setupFailureKind,

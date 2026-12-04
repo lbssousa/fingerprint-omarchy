@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "指紋リーダーは利用できなくなりました",
   "fingerprint.error.generic": "指紋リーダーのエラー",
   "fingerprint.pamHint": "このマシンの sudo と polkit はまだ指紋を求めません。管理者が omarchy-setup-security-fingerprint で有効にできます。",
+  "fingerprint.terminalHint": "初回セットアップはターミナルで実行され、右手の人差し指を登録します。他の指はこのパネルをもう一度開いて登録してください。",
   "fingerprint.keys": "矢印キーか 1–0 で選択 · Enter で登録 · Del で削除 · V でテスト · Esc で閉じる"
 }

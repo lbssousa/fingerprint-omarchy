@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "আঙুলের ছাপ রিডার আর পাওয়া যাচ্ছে না",
   "fingerprint.error.generic": "আঙুলের ছাপ রিডারে ত্রুটি",
   "fingerprint.pamHint": "এই মেশিনে sudo ও polkit এখনও আঙুলের ছাপ চায় না। একজন প্রশাসক omarchy-setup-security-fingerprint দিয়ে এটি চালু করতে পারেন।",
+  "fingerprint.terminalHint": "প্রথম সেটআপ একটি টার্মিনালে চলে এবং ডান হাতের তর্জনী নিবন্ধন করে। অন্য আঙুলের জন্য এই প্যানেলটি আবার খুলুন।",
   "fingerprint.keys": "তীর বা 1–0 বেছে নেয় · Enter নিবন্ধন করে · Del মোছে · V পরীক্ষা করে · Esc বন্ধ করে"
 }

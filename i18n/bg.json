@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Четецът на отпечатъци вече не е достъпен",
   "fingerprint.error.generic": "Грешка на четеца на отпечатъци",
   "fingerprint.pamHint": "sudo и polkit все още не искат пръстов отпечатък на тази машина. Администратор може да го включи с omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Първоначалната настройка протича в терминал и регистрира десния показалец. Отворете панела отново за останалите пръсти.",
   "fingerprint.keys": "Стрелки или 1–0 избират · Enter регистрира · Del изтрива · V изпробва · Esc затваря"
 }

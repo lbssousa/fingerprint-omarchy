@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Barmoq izi skaneri endi mavjud emas",
   "fingerprint.error.generic": "Barmoq izi skaneri xatosi",
   "fingerprint.pamHint": "Bu kompyuterda sudo va polkit hali barmoq izini soʻramaydi. Administrator buni omarchy-setup-security-fingerprint bilan yoqishi mumkin.",
+  "fingerprint.terminalHint": "Dastlabki sozlash terminalda bajariladi va oʻng koʻrsatkich barmogʻini roʻyxatdan oʻtkazadi. Boshqa barmoqlar uchun bu panelni qayta oching.",
   "fingerprint.keys": "Oʻqlar yoki 1–0 tanlaydi · Enter roʻyxatdan oʻtkazadi · Del oʻchiradi · V sinaydi · Esc yopadi"
 }

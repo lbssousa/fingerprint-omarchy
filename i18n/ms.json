@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Pembaca cap jari tidak lagi tersedia",
   "fingerprint.error.generic": "Ralat pembaca cap jari",
   "fingerprint.pamHint": "sudo dan polkit belum meminta cap jari pada mesin ini. Pentadbir boleh mendayakannya dengan omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Persediaan pertama berjalan dalam terminal dan mendaftarkan jari telunjuk kanan. Buka panel ini semula untuk jari lain.",
   "fingerprint.keys": "Anak panah atau 1–0 memilih · Enter mendaftar · Del memadam · V menguji · Esc menutup"
 }

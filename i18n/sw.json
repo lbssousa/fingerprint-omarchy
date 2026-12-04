@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Kisomaji cha alama za vidole hakipatikani tena",
   "fingerprint.error.generic": "Hitilafu ya kisomaji cha alama za vidole",
   "fingerprint.pamHint": "sudo na polkit bado haziombi alama ya kidole kwenye mashine hii. Msimamizi anaweza kuwasha hilo kwa omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Usanidi wa kwanza huendeshwa kwenye terminali na kusajili kidole cha shahada cha mkono wa kulia. Fungua paneli hii tena kwa vidole vingine.",
   "fingerprint.keys": "Mishale au 1–0 huchagua · Enter husajili · Del hufuta · V hujaribu · Esc hufunga"
 }

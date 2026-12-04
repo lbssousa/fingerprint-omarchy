@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "கைரேகை ரீடர் இனி கிடைக்கவில்லை",
   "fingerprint.error.generic": "கைரேகை ரீடர் பிழை",
   "fingerprint.pamHint": "இந்தக் கணினியில் sudo மற்றும் polkit இன்னும் கைரேகையைக் கேட்பதில்லை. நிர்வாகி omarchy-setup-security-fingerprint மூலம் இதை இயக்கலாம்.",
+  "fingerprint.terminalHint": "முதல் அமைவு ஒரு முனையத்தில் இயங்கி வலது ஆள்காட்டி விரலைப் பதிவு செய்கிறது. மற்ற விரல்களுக்கு இந்தப் பலகத்தை மீண்டும் திறக்கவும்.",
   "fingerprint.keys": "அம்புகள் அல்லது 1–0 தேர்வு · Enter பதிவு · Del நீக்கு · V சோதனை · Esc மூடு"
 }

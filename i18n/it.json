@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Il lettore di impronte non è più disponibile",
   "fingerprint.error.generic": "Errore del lettore di impronte",
   "fingerprint.pamHint": "sudo e polkit non chiedono ancora l'impronta su questo computer. Un amministratore può attivarlo con omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "La configurazione iniziale viene eseguita in un terminale e registra l'indice destro. Riapri questo pannello per le altre dita.",
   "fingerprint.keys": "Frecce o 1–0 scelgono · Invio registra · Canc elimina · V prova · Esc chiude"
 }

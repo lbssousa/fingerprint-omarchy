@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Pembaca sidik jari tidak lagi tersedia",
   "fingerprint.error.generic": "Kesalahan pembaca sidik jari",
   "fingerprint.pamHint": "sudo dan polkit belum meminta sidik jari di mesin ini. Administrator dapat mengaktifkannya dengan omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Penyiapan pertama berjalan di terminal dan mendaftarkan telunjuk kanan. Buka panel ini lagi untuk jari lainnya.",
   "fingerprint.keys": "Panah atau 1–0 memilih · Enter mendaftar · Del menghapus · V menguji · Esc menutup"
 }

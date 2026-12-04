@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Níl an léitheoir méarloirg ar fáil a thuilleadh",
   "fingerprint.error.generic": "Earráid sa léitheoir méarloirg",
   "fingerprint.pamHint": "Ní iarrann sudo ná polkit méarlorg ar an ríomhaire seo fós. Is féidir le riarthóir é sin a chur ar siúl le omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Ritheann an chéad socrú i dteirminéal agus cláraíonn sé corrmhéar na láimhe deise. Oscail an painéal seo arís do na méara eile.",
   "fingerprint.keys": "Saigheada nó 1–0 le roghnú · Enter le clárú · Del le scriosadh · V le tástáil · Esc le dúnadh"
 }

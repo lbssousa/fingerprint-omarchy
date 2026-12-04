@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Fingeraftrykslæseren er ikke længere tilgængelig",
   "fingerprint.error.generic": "Fejl i fingeraftrykslæseren",
   "fingerprint.pamHint": "sudo og polkit beder endnu ikke om fingeraftryk på denne maskine. En administrator kan slå det til med omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Den første opsætning kører i en terminal og registrerer højre pegefinger. Åbn dette panel igen for de andre fingre.",
   "fingerprint.keys": "Pile eller 1–0 vælger · Enter registrerer · Del sletter · V tester · Esc lukker"
 }

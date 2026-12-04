@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- **Runs on Omarchy 4.5**, the current stable release, which lacks the setup
+  helper of 4.6: there the first setup opens Omarchy's own terminal setup
+  (`omarchy-setup-security-fingerprint`), which registers the right index
+  finger, and the panel says so. Registering the other fingers, testing and
+  deleting work as before. On 4.6 nothing changes.
+
 ## 1.0.0 (2026-12-01)
 
 - **A fork of Omarchy's fingerprint panel**, taking its place: the manifest

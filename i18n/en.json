@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "The fingerprint reader is no longer available",
   "fingerprint.error.generic": "Fingerprint reader error",
   "fingerprint.pamHint": "sudo and polkit don't ask for fingerprints on this machine yet. An administrator can turn that on with omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "The first setup runs in a terminal and registers your right index finger. Open this panel again for the other fingers.",
   "fingerprint.keys": "Arrows or 1–0 choose · Enter registers · Del deletes · V tests · Esc closes"
 }

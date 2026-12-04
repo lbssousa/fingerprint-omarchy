@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "指紋讀取器已無法使用",
   "fingerprint.error.generic": "指紋讀取器錯誤",
   "fingerprint.pamHint": "這台電腦上的 sudo 和 polkit 尚未使用指紋驗證。管理員可以用 omarchy-setup-security-fingerprint 啟用。",
+  "fingerprint.terminalHint": "首次設定會在終端機中執行，並註冊右手食指。如需其他手指，請再次開啟此面板。",
   "fingerprint.keys": "方向鍵或 1–0 選擇 · Enter 註冊 · Del 刪除 · V 測試 · Esc 關閉"
 }

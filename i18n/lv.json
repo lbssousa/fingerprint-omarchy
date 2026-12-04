@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Pirkstu nospiedumu lasītājs vairs nav pieejams",
   "fingerprint.error.generic": "Pirkstu nospiedumu lasītāja kļūda",
   "fingerprint.pamHint": "sudo un polkit šajā datorā vēl neprasa pirksta nospiedumu. Administrators to var ieslēgt ar omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Pirmā iestatīšana notiek terminālī un reģistrē labās rokas rādītājpirkstu. Pārējiem pirkstiem atveriet šo paneli vēlreiz.",
   "fingerprint.keys": "Bultiņas vai 1–0 izvēlas · Enter reģistrē · Del dzēš · V pārbauda · Esc aizver"
 }

@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "फ़िंगरप्रिंट रीडर अब उपलब्ध नहीं है",
   "fingerprint.error.generic": "फ़िंगरप्रिंट रीडर त्रुटि",
   "fingerprint.pamHint": "इस मशीन पर sudo और polkit अभी फ़िंगरप्रिंट नहीं माँगते। व्यवस्थापक इसे omarchy-setup-security-fingerprint से चालू कर सकता है।",
+  "fingerprint.terminalHint": "पहला सेटअप टर्मिनल में चलता है और दाहिनी तर्जनी को पंजीकृत करता है। बाकी उंगलियों के लिए यह पैनल फिर खोलें।",
   "fingerprint.keys": "तीर या 1–0 चुनें · Enter पंजीकृत करे · Del हटाए · V जाँचे · Esc बंद करे"
 }

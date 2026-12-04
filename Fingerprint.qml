@@ -24,7 +24,9 @@ import "FingerprintModel.js" as Model
 //
 // Two ways to register a finger:
 // - The first setup, while fingerprints don't sign anyone in yet (no fprintd,
-//   or sudo, polkit and the lock screen not set up for them): Omarchy's own,
+//   or sudo, polkit and the lock screen not set up for them): Omarchy's own.
+//   Before 4.6 that is its terminal setup, `omarchy-setup-security-fingerprint`,
+//   which registers the right index finger; from 4.6,
 //   `pkexec omarchy-setup-security-fingerprint-enroll enroll <finger>`, which
 //   installs the packages, registers and verifies the finger chosen here and
 //   sets PAM up, after one administrator prompt. The panel steps aside while
@@ -86,6 +88,10 @@ Item {
   property bool setupChecked: false
   property bool needsSetup: false
   property bool hasReader: false
+  // Whether this Omarchy has the setup the panel can follow (4.6 or later);
+  // without it the first setup is the terminal one.
+  property bool hasSetupHelper: false
+  readonly property bool terminalSetup: root.canSetup && !root.hasSetupHelper
   readonly property bool canSetup: root.setupChecked && root.needsSetup && root.hasReader
   // What the panel can work with: the reader through the helper, or a reader
   // the first setup will install fprintd for.
@@ -269,6 +275,7 @@ Item {
       root.setupChecked = true
       root.needsSetup = true
       root.hasReader = true
+      root.hasSetupHelper = true
       placeCursor()
       return
     }
@@ -293,6 +300,10 @@ Item {
 
   function startSetup(finger) {
     if (setupRun.running) return
+    if (!root.hasSetupHelper && root.demo === "") {
+      openTerminalSetup()
+      return
+    }
     view.settle()
     root.pendingDelete = -1
     root.statusText = ""
@@ -318,6 +329,14 @@ Item {
       root.setupLog, root.demo !== "" ? "" : root.setupHelper + " enroll " + finger, tr.t("fingerprint.authorize")
     ].concat(command)
     setupRun.running = true
+  }
+
+  // Omarchy's setup in a terminal, which asks for what it needs there; the
+  // panel gets out of its way.
+  function openTerminalSetup() {
+    Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation",
+      "omarchy-setup-security-fingerprint --terminal"])
+    Qt.callLater(root.dismiss)
   }
 
   function cancelSetup() {
@@ -385,9 +404,7 @@ Item {
     } else if (kind === "terminal") {
       // A reader its platform keeps off: the terminal setup explains what
       // turning it on means, asks, and carries on from there.
-      Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation",
-        "omarchy-setup-security-fingerprint --terminal"])
-      Qt.callLater(root.dismiss)
+      openTerminalSetup()
     } else {
       // What the commands said, at the end, where the error is.
       Quickshell.execDetached(["setsid", "uwsm-app", "--", "xdg-terminal-exec", "--app-id=org.omarchy.terminal",
@@ -540,19 +557,21 @@ Item {
 
   // Fingerprints sign people in once Omarchy's setup has run: fprintd, and
   // pam_fprintd in sudo and in the lock screen's own stack. Prints "<reader>
-  // <configured>", each 0 or 1.
+  // <configured> <helper>", each 0 or 1.
   Process {
     id: setupCheck
     command: ["bash", "-c",
-      'r=0; c=0; omarchy-hw-fingerprint >/dev/null 2>&1 && r=1; ' +
+      'r=0; c=0; h=0; omarchy-hw-fingerprint >/dev/null 2>&1 && r=1; ' +
+      'command -v "$0" >/dev/null && h=1; ' +
       'command -v fprintd-enroll >/dev/null && grep -qs pam_fprintd.so /etc/pam.d/sudo && ' +
-      '[[ -f /etc/pam.d/omarchy-lock-fingerprint ]] && c=1; echo "$r $c"']
+      '[[ -f /etc/pam.d/omarchy-lock-fingerprint ]] && c=1; echo "$r $c $h"', root.setupHelper]
     stdout: SplitParser {
       onRead: function(line) {
-        var parts = String(line).trim().split(" ")
-        if (parts.length !== 2) return
-        root.hasReader = parts[0] === "1"
-        root.needsSetup = parts[1] !== "1"
+        var check = Model.parseSetupCheck(line)
+        if (!check) return
+        root.hasReader = check.reader
+        root.needsSetup = !check.configured
+        root.hasSetupHelper = check.helper
         root.setupChecked = true
         root.placeCursor()
       }
@@ -855,9 +874,9 @@ Item {
 
         Text {
           width: parent.width
-          visible: root.available && root.canSetup && root.enrolled.length > 0
+          visible: root.terminalSetup || (root.available && root.canSetup && root.enrolled.length > 0)
           textFormat: Text.PlainText
-          text: tr.t("fingerprint.pamHint")
+          text: tr.t(root.terminalSetup ? "fingerprint.terminalHint" : "fingerprint.pamHint")
           wrapMode: Text.Wrap
           horizontalAlignment: Text.AlignHCenter
           color: root.onScrimDim

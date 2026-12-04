@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Az ujjlenyomat-olvasó már nem érhető el",
   "fingerprint.error.generic": "Ujjlenyomat-olvasó hiba",
   "fingerprint.pamHint": "A sudo és a polkit ezen a gépen még nem kér ujjlenyomatot. Egy rendszergazda bekapcsolhatja az omarchy-setup-security-fingerprint paranccsal.",
+  "fingerprint.terminalHint": "Az első beállítás terminálban fut, és a jobb mutatóujjat regisztrálja. A többi ujjhoz nyissa meg újra ezt a panelt.",
   "fingerprint.keys": "Nyilak vagy 1–0: választás · Enter: regisztrálás · Del: törlés · V: próba · Esc: bezárás"
 }

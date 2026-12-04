@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Čitač otisaka prstiju više nije dostupan",
   "fingerprint.error.generic": "Pogreška čitača otisaka prstiju",
   "fingerprint.pamHint": "sudo i polkit na ovom računalu još ne traže otisak prsta. Administrator to može uključiti naredbom omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Početno postavljanje izvodi se u terminalu i registrira desni kažiprst. Za ostale prste ponovno otvorite ovu ploču.",
   "fingerprint.keys": "Strelice ili 1–0 biraju · Enter registrira · Del briše · V isprobava · Esc zatvara"
 }

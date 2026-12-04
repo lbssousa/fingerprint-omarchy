@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Le lecteur d'empreintes n'est plus disponible",
   "fingerprint.error.generic": "Erreur du lecteur d'empreintes",
   "fingerprint.pamHint": "sudo et polkit ne demandent pas encore d'empreinte sur cette machine. Un administrateur peut l'activer avec omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "La configuration initiale s'exécute dans un terminal et enregistre l'index droit. Rouvrez ce panneau pour les autres doigts.",
   "fingerprint.keys": "Flèches ou 1–0 : choisir · Entrée : enregistrer · Suppr : supprimer · V : tester · Échap : fermer"
 }

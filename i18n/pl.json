@@ -59,5 +59,6 @@
   "fingerprint.error.noDevice": "Czytnik linii papilarnych nie jest już dostępny",
   "fingerprint.error.generic": "Błąd czytnika linii papilarnych",
   "fingerprint.pamHint": "sudo i polkit nie pytają jeszcze o odcisk palca na tym komputerze. Administrator może to włączyć poleceniem omarchy-setup-security-fingerprint.",
+  "fingerprint.terminalHint": "Pierwsza konfiguracja działa w terminalu i rejestruje prawy palec wskazujący. Aby dodać inne palce, otwórz ten panel ponownie.",
   "fingerprint.keys": "Strzałki lub 1–0 wybierają · Enter rejestruje · Del usuwa · V testuje · Esc zamyka"
 }

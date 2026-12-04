@@ -1,7 +1,7 @@
 # fingerprint-omarchy
 
 A fork of [Omarchy](https://omarchy.org)'s own fingerprint panel
-(`omarchy.fingerprint`, Omarchy 4.6): the same big print on a dark scrim with
+(`omarchy.fingerprint`, new in Omarchy 4.6; this runs on 4.5 too): the same big print on a dark scrim with
 one status line, and the same first setup (packages, a verified finger, then
 sudo, polkit and the lock screen), plus what that panel doesn't do: choosing
 which of your ten fingers to register, testing your prints, and deleting them
@@ -54,10 +54,16 @@ off and Omarchy's panel is back. The print and its transmission are drawn as
 in Omarchy's panel (MIT), whose ridges come from the Material Design
 fingerprint icon (Apache 2.0).
 
-A finger is registered one of two ways:
+A finger is registered one of these ways:
 
-- **The first setup**, while fingerprints don't sign anyone in yet (no
-  fprintd, or no `pam_fprintd` in `/etc/pam.d/sudo`, or no
+- **The first setup before Omarchy 4.6**, which has no setup the panel can
+  follow: registering any finger closes the panel and opens Omarchy's own
+  `omarchy-setup-security-fingerprint` in a terminal, as its menu does. That
+  registers and verifies the *right index finger*, installs the packages and
+  sets PAM up; open the panel again to register the others. The panel says so
+  while this is what Enter will do.
+- **The first setup from Omarchy 4.6**, while fingerprints don't sign anyone
+  in yet (no fprintd, or no `pam_fprintd` in `/etc/pam.d/sudo`, or no
   `/etc/pam.d/omarchy-lock-fingerprint`): Omarchy's own, exactly as its panel
   runs it, `pkexec omarchy-setup-security-fingerprint-enroll enroll <finger>`
   with the finger you chose. One administrator prompt (the panel steps aside
@@ -85,15 +91,15 @@ the answer for a few minutes. Past the first setup nothing needs root, so on a
 machine with several accounts each person manages their own prints with their
 own password.
 
-To look at the first setup without root or a reader:
+To look at the first setup of Omarchy 4.6 without root or a reader:
 `omarchy-shell shell summon lbssousa.fingerprint '{"demo": true}'` (or
 `'{"demo": "fail"}'`, which fails at the package install and opens the log,
 as Omarchy's panel does).
 
 ## Requirements
 
-- Omarchy 4.6 or later (its fingerprint panel and
-  `omarchy-setup-security-fingerprint-enroll`).
+- Omarchy 4.5 or later. Choosing the finger in the first setup needs 4.6
+  (`omarchy-setup-security-fingerprint-enroll`).
 - A reader libfprint supports. The first setup installs fprintd. Optional: an fprintd patched to
   emit the `VerifyMatchedFinger` signal, so the test names the finger that
   matched when several are enrolled: the `verify-matched-finger` branch of
@@ -107,15 +113,19 @@ as Omarchy's panel does).
 omarchy plugin add https://github.com/lbssousa/fingerprint-omarchy.git --enable
 ```
 
-*Setup › Security › Fingerprint* opens it from then on. Or:
+On Omarchy 4.6, *Setup › Security › Fingerprint* opens it from then on. Or:
 
 ```sh
 omarchy-shell shell summon lbssousa.fingerprint '{}'
 ```
 
-Before 1.0 the menu entry had to be pointed at the plugin by hand; drop a
-`setup.security.fingerprint` line that summons `lbssousa.fingerprint` from
-`~/.config/omarchy/extensions/omarchy-menu.jsonc`, it is no longer needed.
+On Omarchy 4.5 that menu entry still runs the terminal setup. To have it open
+the panel, add to `~/.config/omarchy/extensions/omarchy-menu.jsonc` (and drop
+it once on 4.6):
+
+```jsonc
+"setup.security.fingerprint": {"action":"omarchy-shell shell summon lbssousa.fingerprint '{}'"},
+```
 
 Update with `omarchy plugin update lbssousa.fingerprint`.
 
