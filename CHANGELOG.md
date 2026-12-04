@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-03)
 
 - **Runs on Omarchy 4.5**, the current stable release, which lacks the setup
   helper of 4.6: there the first setup opens Omarchy's own terminal setup
