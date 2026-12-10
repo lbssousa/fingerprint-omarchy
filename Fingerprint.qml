@@ -17,7 +17,8 @@ import "FingerprintModel.js" as Model
 //
 // The manifest names it a clone of omarchy.fingerprint, so the shell sends it
 // every summon of that panel: Setup > Security > Fingerprint and the first-run
-// invitation (omarchy-setup-security-fingerprint) open this one. It answers
+// invitation (omarchy-setup-security-fingerprint, omarchy-security-fingerprint
+// after Omarchy 4.6.1) open this one. It answers
 // to `omarchy-shell shell summon lbssousa.fingerprint '{}'` too, and to
 // '{"demo": true}' / '{"demo": "fail"}' to look at the first setup without
 // root or a reader.
@@ -332,10 +333,12 @@ Item {
   }
 
   // Omarchy's setup in a terminal, which asks for what it needs there; the
-  // panel gets out of its way.
+  // panel gets out of its way. It is omarchy-security-fingerprint after
+  // Omarchy 4.6.1, omarchy-setup-security-fingerprint until then.
   function openTerminalSetup() {
-    Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation",
-      "omarchy-setup-security-fingerprint --terminal"])
+    Quickshell.execDetached(["bash", "-c",
+      'name=omarchy-security-fingerprint; command -v "$name" >/dev/null || name=omarchy-setup-security-fingerprint; '
+      + 'exec omarchy-launch-floating-terminal-with-presentation "$name --terminal"'])
     Qt.callLater(root.dismiss)
   }
 
