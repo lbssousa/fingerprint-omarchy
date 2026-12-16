@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Ready for Omarchy after 4.6.1, which drops uwsm** (omacom/omarchy#22226):
+  the setup log opens through `omarchy-launch-app` when there is one, and
+  through `uwsm-app` on the releases that still have it.
+
 ## 1.1.1 (2026-12-10)
 
 - Ready for Omarchy's next release, which renames its fingerprint setup from

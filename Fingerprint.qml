@@ -410,8 +410,8 @@ Item {
       openTerminalSetup()
     } else {
       // What the commands said, at the end, where the error is.
-      Quickshell.execDetached(["setsid", "uwsm-app", "--", "xdg-terminal-exec", "--app-id=org.omarchy.terminal",
-        "--title=Omarchy", "-e", "less", "+G", root.setupLog])
+      Quickshell.execDetached(["setsid"].concat(Model.launchArgv(["xdg-terminal-exec", "--app-id=org.omarchy.terminal",
+        "--title=Omarchy", "-e", "less", "+G", root.setupLog])))
       Qt.callLater(root.dismiss)
     }
     afterSetup()

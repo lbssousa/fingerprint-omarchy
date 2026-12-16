@@ -266,9 +266,19 @@ function progress(stage, total, completed) {
   return Math.max(0, Math.min(0.96, stage / total))
 }
 
+// The command line that starts an app in a scope of its own: with
+// omarchy-launch-app, which took over from uwsm after Omarchy 4.6.1, or with
+// uwsm-app on the releases that still have uwsm.
+var LAUNCH_SCRIPT = 'if command -v omarchy-launch-app >/dev/null 2>&1; then exec omarchy-launch-app -- "$@"; fi; exec uwsm-app -- "$@"'
+
+function launchArgv(argv) {
+  return ["sh", "-c", LAUNCH_SCRIPT, "launch"].concat(argv)
+}
+
 if (typeof module !== "undefined") {
   module.exports = {
     FINGERS: FINGERS,
+    launchArgv: launchArgv,
     ROWS: ROWS,
     VERIFY_INDEX: VERIFY_INDEX,
     column: column,

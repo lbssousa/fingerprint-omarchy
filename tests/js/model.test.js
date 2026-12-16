@@ -160,3 +160,29 @@ test("setup steps, failures and status lines", () => {
   assert.equal(Model.setupKey("secure", "", ""), "fingerprint.secure")
   assert.equal(Model.setupKey("enroll", "press", ""), "")
 })
+
+test("apps start with omarchy-launch-app when there is one, else with uwsm-app", () => {
+  const fs = require("node:fs")
+  const os = require("node:os")
+  const path = require("node:path")
+  const { execFileSync } = require("node:child_process")
+  const argv = Model.launchArgv(["xdg-terminal-exec", "-e", "less", "+G", "/tmp/a log"])
+  assert.deepEqual(argv.slice(0, 2), ["sh", "-c"])
+  assert.deepEqual(argv.slice(3), ["launch", "xdg-terminal-exec", "-e", "less", "+G", "/tmp/a log"])
+
+  const run = (launchers) => {
+    const bin = fs.mkdtempSync(path.join(os.tmpdir(), "launch-"))
+    try {
+      fs.symlinkSync("/bin/sh", path.join(bin, "sh"))
+      for (const name of launchers) {
+        fs.writeFileSync(path.join(bin, name), `#!/bin/sh\nprintf '%s\\n' ${name} "$@"\n`, { mode: 0o755 })
+      }
+      return execFileSync(argv[0], argv.slice(1), { env: { PATH: bin }, encoding: "utf8" }).trimEnd().split("\n")
+    } finally {
+      fs.rmSync(bin, { recursive: true, force: true })
+    }
+  }
+  const args = ["--", "xdg-terminal-exec", "-e", "less", "+G", "/tmp/a log"]
+  assert.deepEqual(run(["omarchy-launch-app", "uwsm-app"]), ["omarchy-launch-app", ...args])
+  assert.deepEqual(run(["uwsm-app"]), ["uwsm-app", ...args])
+})
