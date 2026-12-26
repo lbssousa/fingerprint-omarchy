@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 (2026-12-10)
+
+- Ready for Omarchy's next release, which renames its fingerprint setup from
+  `omarchy-setup-security-fingerprint` to `omarchy-security-fingerprint` and
+  drops the old name. `omarchy-fingerprint`'s fallback and the panel's
+  terminal setup use whichever name is installed, so both work on Omarchy
+  4.6.1 and on the next release. The setup helper the panel runs with pkexec
+  (`omarchy-setup-security-fingerprint-enroll`) keeps its name.
+
 ## 1.1.0 (2026-12-03)
 
 - **Runs on Omarchy 4.5**, the current stable release, which lacks the setup

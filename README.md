@@ -48,9 +48,10 @@ one by one. Once installed it takes the place of Omarchy's panel, so
 The panel is a shell plugin, `lbssousa.fingerprint` (`kind: overlay`), whose
 manifest names it a clone of `omarchy.fingerprint` (`"omarchy": {"clonedFrom":
 "omarchy.fingerprint"}`). While it is enabled the shell sends it every summon
-of Omarchy's panel, which is how `omarchy-setup-security-fingerprint` (the
-menu entry, the first-run invitation) opens it, with no menu override; turn it
-off and Omarchy's panel is back. The print and its transmission are drawn as
+of Omarchy's panel, which is how Omarchy's fingerprint setup (the menu entry,
+the first-run invitation; `omarchy-setup-security-fingerprint`, renamed
+`omarchy-security-fingerprint` after Omarchy 4.6.1) opens it, with no menu
+override; turn it off and Omarchy's panel is back. The print and its transmission are drawn as
 in Omarchy's panel (MIT), whose ridges come from the Material Design
 fingerprint icon (Apache 2.0).
 

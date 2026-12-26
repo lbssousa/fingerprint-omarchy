@@ -17,9 +17,13 @@ echo "The fingerprint plugin isn't enabled in the shell; enable it with:" >&2
 echo "  omarchy-shell shell rescanPlugins" >&2
 echo "  omarchy-shell shell enablePlugin lbssousa.fingerprint '{}'" >&2
 
-setup=$(command -v omarchy-setup-security-fingerprint)
+# Omarchy's setup is omarchy-security-fingerprint after 4.6.1,
+# omarchy-setup-security-fingerprint until then.
+name=omarchy-security-fingerprint
+command -v "$name" >/dev/null || name=omarchy-setup-security-fingerprint
+setup=$(command -v "$name")
 # Omarchy 4.6 added --terminal to it, with the panel as its default.
 if grep -q '^# omarchy:args=.*--terminal' "$setup"; then
   exec "$setup"
 fi
-exec omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-fingerprint
+exec omarchy-launch-floating-terminal-with-presentation "$name"
